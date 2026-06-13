@@ -16,15 +16,15 @@
 
 | 原理图网络 | ESP32-S3 引脚 | 固件宏 | 说明 |
 | --- | ---: | --- | --- |
-| `4G_UART1_TX` | `GPIO42 / MTMS` | `ML307_TX_PIN` | ESP32 UART TX |
-| `4G_UART1_RX` | `GPIO41 / MTDI` | `ML307_RX_PIN` | ESP32 UART RX |
+| `4G_UART1_RX` | `GPIO41 / MTDI` | `ML307_TX_PIN` | ESP32 UART TX |
+| `4G_UART1_TX` | `GPIO42 / MTMS` | `ML307_RX_PIN` | ESP32 UART RX |
 | `DGND` | GND | - | 必须共地 |
 | `VDD_4V` | 4G 供电 | - | ML307 模块供电 |
 
 现场检查重点：
 
-- 确认 `GPIO42/MTMS` 与 `4G_UART1_TX` 连通。
-- 确认 `GPIO41/MTDI` 与 `4G_UART1_RX` 连通。
+- 确认 ESP32 TX `GPIO41/MTDI` 与 `4G_UART1_RX` 连通。
+- 确认 ESP32 RX `GPIO42/MTMS` 与 `4G_UART1_TX` 连通。
 - ESP32-S3 与 ML307 必须共地。
 - ML307 供电需要满足发射瞬态电流。
 - SIM 卡可用且方向正确。
@@ -35,17 +35,18 @@
 
 1. 确认 ML307 供电、GND、UART、SIM 卡和天线连接完成。
 2. 启动 4G 测试固件并打开串口日志。
-3. 观察是否检测到 `AT -> OK`。
-4. 检查模块信息是否能返回，包括版本、IMEI 和 ICCID。
-5. 检查周期性 `STATE` 日志中的 `uart`、`sim`、`csq`、`registered`、`cgatt`、`mipcall_ip`。
-6. 连续观察 3 到 5 分钟，确认状态稳定，无模块重启或反复掉线。
+3. 固件会先等待 10 秒，然后固定使用 `115200` 循环发送 `AT` 探测。
+4. 观察是否检测到 `AT -> OK`。
+5. 检查模块信息是否能返回，包括版本、IMEI 和 ICCID。
+6. 检查周期性 `STATE` 日志中的 `uart`、`sim`、`csq`、`registered`、`cgatt`、`mipcall_ip`。
+7. 连续观察 3 到 5 分钟，确认状态稳定，无模块重启或反复掉线。
 
 ## 预期日志
 
 检测到模块：
 
 ```text
-ML307 responded to AT at 921600 baud
+ML307 responded to AT at 115200 baud
 AT> AT
 AT< AT | OK
 ```
@@ -53,7 +54,7 @@ AT< AT | OK
 状态汇总：
 
 ```text
-STATE cycle=0 uptime_ms=... baud=921600 uart=PASS sim=PASS csq=18 dbm=-77 signal=fair cereg=1(home) cgreg=1(home) registered=PASS cgatt=PASS mipcall_ip=PASS required_result=PASS
+STATE cycle=0 uptime_ms=... baud=115200 uart=PASS sim=PASS csq=18 dbm=-77 signal=fair cereg=1(home) cgreg=1(home) registered=PASS cgatt=PASS mipcall_ip=PASS required_result=PASS
 ```
 
 ## 通过标准
@@ -74,8 +75,8 @@ STATE cycle=0 uptime_ms=... baud=921600 uart=PASS sim=PASS csq=18 dbm=-77 signal
 
 | 现象 | 优先检查 |
 | --- | --- |
-| 无 AT 响应 | `GPIO42/MTMS`、`GPIO41/MTDI` 网络连通性，GND 共地，ML307 供电，模块是否上电/唤醒 |
-| 响应波特率异常 | UART 链路正常，但模块当前波特率与预期不一致 |
+| 无 AT 响应 | ESP32 TX `GPIO41/MTDI`、ESP32 RX `GPIO42/MTMS` 网络连通性，GND 共地，ML307 供电，模块是否上电/唤醒 |
+| 无 AT 响应但模块已上电 | 固件固定使用 `115200`，继续检查 UART 方向、AT 口选择、PWRKEY/RESET/EN 时序 |
 | `sim=FAIL` | SIM 卡方向、卡座、欠费/停机、PIN 锁、SIM 相关焊接 |
 | `csq=99` 或长期很低 | 天线、测试环境、供电、模块频段支持 |
 | `cereg=2(searching)` | 正在搜网，可等待或更换测试位置 |

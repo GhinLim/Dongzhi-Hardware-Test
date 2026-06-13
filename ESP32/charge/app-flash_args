@@ -1,0 +1,2 @@
+--flash_mode dio --flash_freq 80m --flash_size 16MB
+0x10000 ai_car_charge_battery_test.bin
