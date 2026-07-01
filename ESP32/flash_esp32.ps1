@@ -8,7 +8,7 @@
     ESP-IDF is not required.
 
     Firmware choices:
-      4G, charge, lcd, sd, touch, flash, gpio, audio
+      4G, charge, lcd, sd, touch, flash, gpio, gpio21, audio
 
     Examples:
       .\flash_esp32.ps1
@@ -22,7 +22,7 @@
 
 [CmdletBinding()]
 param(
-    # Firmware folder to flash: 4G, charge, lcd, sd, touch, flash, gpio, audio. Empty means interactive menu.
+    # Firmware folder to flash: 4G, charge, lcd, sd, touch, flash, gpio, gpio21, audio. Empty means interactive menu.
     [string]$Firmware = "",
 
     # Serial port, for example COM10. Empty means interactive menu.
@@ -70,6 +70,7 @@ $FirmwareList = @(
     [pscustomobject]@{ Id = "touch";  Label = "touch detect";           Folder = "touch" },
     [pscustomobject]@{ Id = "flash";  Label = "GD5F SPI NAND flash";    Folder = "flash" },
     [pscustomobject]@{ Id = "gpio";   Label = "GPIO33-GPIO37 output";   Folder = "gpio" },
+    [pscustomobject]@{ Id = "gpio21"; Label = "GPIO21 high output";      Folder = "gpio21" },
     [pscustomobject]@{ Id = "audio";  Label = "CI1306 audio module";    Folder = "audio" }
 )
 

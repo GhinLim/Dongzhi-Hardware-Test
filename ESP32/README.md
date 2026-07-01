@@ -13,6 +13,7 @@
 | `touch` | 触摸检测 | `touch/README.md` |
 | `flash` | GD5F SPI NAND Flash | `flash/README.md` |
 | `gpio` | GPIO33-GPIO37 输出测试 | `gpio/README.md` |
+| `gpio21` | GPIO21 上电拉高测试 | `gpio21/README.md` |
 | `audio` | CI1306 离在线语音模块通信 | `audio/README.md` |
 | `tools/esptool` | 烧录工具 | 内置 `esptool.exe` |
 
@@ -34,7 +35,7 @@ flash_esp32.bat
 
 脚本会依次让你选择：
 
-1. 需要烧录的测试固件：`4G`、`charge`、`lcd`、`sd`、`touch`、`flash`、`gpio`、`audio`
+1. 需要烧录的测试固件：`4G`、`charge`、`lcd`、`sd`、`touch`、`flash`、`gpio`、`gpio21`、`audio`
 2. 当前连接的串口，例如 `COM10`
 
 烧录成功后，脚本会自动打开串口日志监视器。
@@ -80,6 +81,7 @@ sd
 touch
 flash
 gpio
+gpio21
 audio
 ```
 
@@ -177,6 +179,12 @@ GPIO33-GPIO37 输出测试：
 gpio/README.md
 ```
 
+GPIO21 上电拉高测试：
+
+```text
+gpio21/README.md
+```
+
 CI1306 离在线语音模块通信：
 
 ```text
@@ -222,4 +230,5 @@ audio/README.md
 - 测触摸检测输入：选择 `touch`
 - 测 GD5F SPI NAND Flash：选择 `flash`
 - 测 GPIO33-GPIO37 周期输出：选择 `gpio`
+- 测 GPIO21 上电拉高：选择 `gpio21`
 - 测 CI1306 离在线语音模块通信：选择 `audio`
